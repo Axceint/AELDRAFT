@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-doc: "Times New Roman", Times, serif;
+  /* Green ledger paper, the stock Indian court papers are typed on. */
+  --color-desk: #e8efe6;
+  --color-panel: #f6f9f4;
+  --color-rule: #bccbb8;
+  --color-ink: #17231b;
+  --color-soft: #465a4c;
+  --color-ledger: #1c5a3f;
+  --color-ledger-deep: #123f2c;
+  --color-tint: #d5e4d2;
+  --color-warn: #7a3b12;
+  --color-warn-bg: #fbecd9;
+  --color-error: #9c2222;
+}
+
+@layer base {
+  body { @apply bg-desk text-ink font-sans antialiased; caret-color: var(--color-ledger); }
+  ::selection { background: var(--color-ledger); color: #fff; }
+  h1, h2, h3 { text-wrap: balance; }
+  a { text-underline-offset: 0.2em; }
+  :focus-visible { outline: 2px solid var(--color-ledger); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .control {
+    @apply w-full rounded border border-soft/60 bg-white px-3 py-2 text-base text-ink placeholder:text-soft hover:border-ledger;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded border border-ledger px-4 font-medium text-ledger transition-colors hover:bg-tint active:bg-rule disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-ledger text-white hover:bg-ledger-deep active:bg-ledger-deep; }
+  .link { @apply text-ledger underline hover:text-ledger-deep; }
+  .paper {
+    @apply bg-white font-doc text-black shadow-[0_2px_10px_rgb(23_35_27/0.14)];
+    font-size: 12pt;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .paper p { white-space: pre-line; margin-bottom: 0.8em; }
+}
+
+@page { size: A4; margin: 2.5cm; }
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .paper { box-shadow: none; padding: 0 !important; }
+  .paper mark { background: none !important; color: inherit; }
+  .paper p { orphans: 3; widows: 3; }
+  .paper .keep { break-after: avoid; }
+}
